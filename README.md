@@ -18,10 +18,10 @@ bot.run()
 
 ## [Documentions](https://balthon.readthedocs.io/)
 
+## [Support](mailto:BalthonSupport@gmail.com)
+
 ## Installation
 
 ```bash
 pip install balthon
 ```
-
-## [Support](mailto:BalthonSupport@gmail.com)
