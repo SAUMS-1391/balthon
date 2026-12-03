@@ -1,19 +1,5 @@
-# BotClient API Documentation
+# Methods
 
-`BotClient` is an asynchronous Python client for building bots on the Bale messenger.
-## Installation and Quick Start
-
-```python
-from balthon import BotClient
-
-bot = BotClient("TOKEN")
-
-@bot.on_update()
-async def handle_update(update):
-    await bot.reply("Hello!")
-
-bot.run()
-```
 ## General Notes
 
 - All methods beginning with `async` must be called with `await`.
