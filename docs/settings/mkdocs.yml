@@ -12,7 +12,4 @@ theme:
 nav:
   - Home: index.md
 
-extra_css:
-  - extra.css
-
 docs_dir: ..
