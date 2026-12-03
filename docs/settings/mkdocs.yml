@@ -1,6 +1,6 @@
 
 site_name: balthon
-site_description: An asynchronous Python library for building bots on the Bale messenger.
+site_description: balthon is a Python library for building bots on the Bale messenger.
 site_url: https://balthon.readthedocs.io/
 
 repo_name: SAUMS-1391/balthon
@@ -11,5 +11,6 @@ theme:
 
 nav:
   - Home: index.md
+  - Methods: methods.md
 
 docs_dir: ..
