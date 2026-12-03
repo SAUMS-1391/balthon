@@ -22,4 +22,4 @@ async def hello_world(update):
 bot.run()
 ```
 
-**only replace `TOKEN' with original token.**
+**only replace `TOKEN` with original token.**
