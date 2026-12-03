@@ -1,8 +1,14 @@
-# balthon
+# **balthon**
 
-**balthon** یک پکیج همزمان هست برای ربات سازی در پیام‌رسان بله
+**balthon** is a Python library for building bots on the Bale messenger.
 
-## شروع سریع
+## Features
+
+- **Simplicity:** Easy to learn and use.
+- **Extensibility:** A wide range of features and capabilities.
+- **Synchronous & Asynchronous:** Supports both synchronous and asynchronous programming.
+
+## Quick Start
 
 ```python
 from balthon import BotConnect
@@ -15,3 +21,5 @@ async def hello_world(update):
 
 bot.run()
 ```
+
+**only replace `TOKEN' with original token.**
