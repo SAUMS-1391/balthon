@@ -11,9 +11,9 @@
 ## Quick Start
 
 ```python
-from balthon import BotConnect
+from balthon import BotClient
 
-bot = BotConnect('TOKEN')
+bot = BotClient('TOKEN')
 
 @bot.on_update()
 async def hello_world(update):
