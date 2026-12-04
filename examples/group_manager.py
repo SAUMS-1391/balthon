@@ -2,9 +2,11 @@ from balthon import BotClient
 from sqlthon import Connect, Field
 from sqlthon.keywords import INT, STR, PRIMARY_KEY, AUTO_INCREMENT
 
-TOKEN = "1696348179:uL2Wr5Hda8Kt8Oq1s7GifI7hP9_2_TYzTeg"
+TOKEN = "YOUR_BALE_BOT_TOKEN"
+REQUIRED_CHANNELS = ("@balthon", "@saums_channel")
 
 bot = BotClient(TOKEN)
+
 
 db = Connect("moderation.db")
 db.add_table(
@@ -32,6 +34,15 @@ async def is_admin(chat_id, user_id):
     return member.status in ("creator", "administrator")
 
 
+async def is_subscribed(user_id):
+    """Return True only when the user belongs to both required channels."""
+    for channel in REQUIRED_CHANNELS:
+        member = await bot.get_chat_member(user_id, chat_id=channel)
+        if member.status not in ("member", "administrator", "creator"):
+            return False
+    return True
+
+
 async def get_target(update):
     reply = update.reply_to_message
     if reply is None or reply.author.id is None:
@@ -54,7 +65,27 @@ async def get_target(update):
 
 @bot.on_update()
 async def group_moderator(update):
-    if update.chat.type not in ("group", "supergroup") or not update.text:
+    if not update.text or update.author is None or update.author.id is None:
+        return
+
+    try:
+        subscribed = await is_subscribed(update.author.id)
+    except Exception:
+        await bot.reply(
+            "⚠️ در حال حاضر امکان بررسی عضویت وجود ندارد. لطفاً کمی بعد دوباره تلاش کن."
+        )
+        return
+
+    if not subscribed:
+        await bot.reply(
+            "🔒 برای استفاده از ربات، ابتدا باید عضو هر دو کانال زیر شوی:\n\n"
+            "1) @balthon\n"
+            "2) @saums_channel\n\n"
+            "بعد از عضویت، دوباره دستور را ارسال کن."
+        )
+        return
+
+    if update.chat.type not in ("group", "supergroup"):
         return
 
     parts = update.text.strip().split(maxsplit=1)
