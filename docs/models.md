@@ -1,4 +1,4 @@
-# Models
+# **Models**
 
 This module contains the data models used by Balthon to represent
 incoming updates, messages, users, chats, media, keyboards, and Bale API
