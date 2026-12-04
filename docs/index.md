@@ -17,7 +17,7 @@ bot = BotClient('TOKEN')
 
 @bot.on_update()
 async def hello_world(update):
-    await bot.reply('Hello')
+    await bot.reply('Hello World')
 
 bot.run()
 ```
