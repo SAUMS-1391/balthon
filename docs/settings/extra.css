@@ -1,5 +1,8 @@
+/* Hide Read the Docs flyout */
 .injected,
 .rst-versions,
-#readthedocs-embed-flyout {
+#readthedocs-embed-flyout,
+readthedocs-flyout,
+.readthedocs-flyout {
     display: none !important;
 }
