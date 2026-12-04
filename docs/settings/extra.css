@@ -1,7 +1,3 @@
-.injected,
-.rst-versions,
-#readthedocs-embed-flyout,
-readthedocs-flyout,
-.readthedocs-flyout {
+.md-version {
     display: none !important;
 }
