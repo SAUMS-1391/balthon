@@ -45,6 +45,7 @@ nav:
   - Filters: filters.md
   - Models: models.md
   - Errors: errors.py
+  - Keyboards: keyboards.md
 
 docs_dir: ..
 
