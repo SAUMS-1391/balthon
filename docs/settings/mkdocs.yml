@@ -45,3 +45,6 @@ nav:
   - Filters: filters.md
 
 docs_dir: ..
+
+extra_css:
+  - extra.css
