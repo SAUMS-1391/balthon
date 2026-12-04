@@ -1,0 +1,5 @@
+.injected,
+.rst-versions,
+#readthedocs-embed-flyout {
+    display: none !important;
+}
