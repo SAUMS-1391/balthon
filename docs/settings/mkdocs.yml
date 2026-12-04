@@ -6,7 +6,7 @@ repo_name: SAUMS-1391/balthon
 repo_url: https://github.com/SAUMS-1391/balthon
 
 theme:
-  name: dracula
+  name: material
 
   features:
     - navigation.tabs
