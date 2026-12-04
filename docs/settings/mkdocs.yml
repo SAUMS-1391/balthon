@@ -43,6 +43,7 @@ nav:
   - Home: index.md
   - Methods: methods.md
   - Filters: filters.md
+  - Models: models.md
 
 docs_dir: ..
 
