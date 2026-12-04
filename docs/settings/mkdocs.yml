@@ -44,6 +44,7 @@ nav:
   - Methods: methods.md
   - Filters: filters.md
   - Models: models.md
+  - Errors: errors.py
 
 docs_dir: ..
 
