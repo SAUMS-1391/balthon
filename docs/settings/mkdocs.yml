@@ -1,9 +1,9 @@
-site_name: balthon
-site_description: balthon is a Python library for building bots on the Bale messenger.
-site_url: https://balthon.readthedocs.io/
+site_name: Bauson
+site_description: Bauson is a Python library for building bots on the Bale messenger.
+site_url: https://bauson.readthedocs.io/
 
-repo_name: SAUMS-1391/balthon
-repo_url: https://github.com/SAUMS-1391/balthon
+repo_name: SAUMS-1391/bauson
+repo_url: https://github.com/SAUMS-1391/bauson
 
 theme:
   name: material
