@@ -1,6 +1,6 @@
-# **balthon**
+# **bauson**
 
-**balthon** is a Python library for building bots on the Bale messenger.
+**bauson** is a Python library for building bots on the Bale messenger.
 
 ## Features
 
@@ -11,7 +11,7 @@
 ## Quick Start
 
 ```python
-from balthon import BotClient
+from bauson import BotClient
 
 bot = BotClient('TOKEN')
 
