@@ -23,5 +23,5 @@ bot.run()
 ## Installation
 
 ```bash
-pip install balthon
+pip install bauson
 ```
