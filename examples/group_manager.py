@@ -1,9 +1,9 @@
-from balthon import BotClient
+from bauson import BotClient
 from sqlthon import Connect, Field
 from sqlthon.keywords import INT, STR, PRIMARY_KEY, AUTO_INCREMENT
 
 TOKEN = "YOUR_BALE_BOT_TOKEN"
-REQUIRED_CHANNELS = ("@balthon", "@saums_channel")
+REQUIRED_CHANNELS = ("@bauson", "@saums_channel")
 
 bot = BotClient(TOKEN)
 
