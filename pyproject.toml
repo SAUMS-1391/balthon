@@ -3,14 +3,14 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "balthon"
-version = '1.6.0'
+name = "bauson"
+version = '1.7.0'
 description = "An asynchronous Python library for building bots for the Bale messenger."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
 authors = [
-    { name = "SAUMS", email = "balthonSupport@gmail.com" },
+    { name = "SAUMS", email = "BausonSupport@gmail.com" },
 ]
 keywords = ["bale", "bale-messenger", "bot", "bot-api", "async", "asyncio"]
 classifiers = [
@@ -35,13 +35,13 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/saums-1391/balthon"
-Repository = "https://github.com/saums-1391/balthon"
-Issues = "https://github.com/saums-1391/balthon/issues"
+Homepage = "https://github.com/saums-1391/bauson"
+Repository = "https://github.com/saums-1391/bauson"
+Issues = "https://github.com/saums-1391/bauson/issues"
 
 [tool.setuptools]
 include-package-data = true
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["balthon*"]
+include = ["bauson*"]
