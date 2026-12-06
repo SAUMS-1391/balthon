@@ -1,11 +1,11 @@
-# **Balthon**
+# **Bauson**
 
 An asynchronous Python library for building bots on the Bale messenger.
 
 ## Quick Start
 
 ```python
-from balthon import BotClient
+from bauson import BotClient
 
 bot = BotClient("TOKEN")
 
@@ -16,9 +16,9 @@ async def main(update):
 bot.run()
 ```
 
-## [Documentions](https://balthon.readthedocs.io/)
+## [Documentions](https://bauson.readthedocs.io/)
 
-## [Support](mailto:BalthonSupport@gmail.com)
+## [Support](mailto:BausonSupport@gmail.com)
 
 ## Installation
 
