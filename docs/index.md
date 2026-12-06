@@ -1,6 +1,6 @@
-# **bauson**
+# **Bauson**
 
-**bauson** is a Python library for building bots on the Bale messenger.
+**Bauson** is a Python library for building bots on the Bale messenger.
 
 ## Features
 
