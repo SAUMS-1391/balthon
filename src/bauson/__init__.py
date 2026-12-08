@@ -1,8 +1,8 @@
-"""Balthon public API."""
+"""Bauson public API."""
 
 from .bot import BotClient
 from .filters import filters
 
 __all__ = ["BotClient", "filters"]
 
-__version__ = '1.8.3'
+__version__ = '1.9.0'
