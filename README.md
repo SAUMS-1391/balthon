@@ -2,7 +2,7 @@
 
 An asynchronous Python library for building bots on the Bale messenger.
 
-## 📦 Availability on Payagit
+## Availability on Payagit
 
 This project is also available on **Payagit**:
 
