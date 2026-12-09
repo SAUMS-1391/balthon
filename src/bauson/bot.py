@@ -19,8 +19,8 @@ from .models import (Update, LabeledPrice, ChatFullInfo, File, InputMediaPhoto,
 from .keyboards import Keyboard, InLine
 from .limiter import Limiter
 
-from .enums import ActionsEnum
-from .errors import format_error, TimeoutError as BausonTimeoutError
+from .enums import ActionsEnum, MediaType
+from .errors import format_error, TimeoutError as BausonTimeoutError, MediaError
 
 
 logger = logging.getLogger(__name__)
@@ -636,35 +636,71 @@ class BotClient:
             response = await self._post_local_file('sendVoice', data, 'voice', file)
             return SendMediaResult(response.json())
 
-    async def send_media_group(self, media: List[InputMediaPhoto], chat_id: Union[str, int]=None, reply_to_message_id: int=None) -> SendMediaGroupResult:
-        if not isinstance(media, (list, tuple)) or not media:
-            raise ValueError('media must be a non-empty list or tuple.')
+    async def send_media_group(self, media: List[Union[dict, InputMediaPhoto]], chat_id: Union[str, int]=None, reply_to_message_id: int=None) -> SendMediaGroupResult:
+        if not isinstance(media, (list, tuple)) or not 2 <= len(media) <= 10:
+            raise MediaError('media must contain between 2 and 10 items.')
+
         chat_id = self._resolve_chat_id(chat_id)
         result = []
         files = {}
         opened_files = []
 
         try:
-            for item in media:
-                item_data = item.to_dict()
-                if item.is_local_file:
+            for index, item in enumerate(media, 1):
+                if isinstance(item, InputMediaPhoto):
+                    media_type = MediaType.photo
+                    media_value = item.media
+                    is_local_file = item.is_local_file
+                    caption = item.caption
+                elif isinstance(item, dict):
+                    media_type = item.get('type')
+                    media_value = item.get('media')
+                    is_local_file = item.get('is_local_file', False)
+                    caption = item.get('caption')
+                else:
+                    raise MediaError(f'Media item {index} must be a dictionary.')
+
+                if not isinstance(media_type, MediaType):
+                    raise MediaError(
+                        f'Media item {index} type must be a MediaType value.'
+                    )
+                if media_type not in (MediaType.photo, MediaType.video):
+                    raise MediaError(
+                        f'Media item {index} has an unsupported media type.'
+                    )
+                if not isinstance(media_value, str) or not media_value.strip():
+                    raise MediaError(f'Media item {index} requires a non-empty media value.')
+                if not isinstance(is_local_file, bool):
+                    raise MediaError(f'Media item {index} is_local_file must be a bool.')
+                if caption is not None and not isinstance(caption, str):
+                    raise MediaError(f'Media item {index} caption must be a string.')
+
+                item_data = {
+                    'type': media_type.value,
+                    'media': media_value
+                }
+                if caption is not None:
+                    item_data['caption'] = caption
+
+                if is_local_file:
                     from pathlib import Path
-                    file_path = Path(item.media)
+                    file_path = Path(media_value)
                     try:
                         file_obj = await asyncio.to_thread(file_path.open, 'rb')
-                    except FileNotFoundError as exc:
-                        raise FileNotFoundError(
-                            f'Local media file not found: {item.media}'
+                    except OSError as exc:
+                        raise MediaError(
+                            f'Cannot open local media file for item {index}: {media_value}'
                         ) from exc
                     opened_files.append(file_obj)
-                    file_name = f'file_{len(opened_files)}_{file_path.name}'
+                    file_name = f'file_{index}_{file_path.name}'
                     item_data['media'] = f'attach://{file_name}'
                     files[file_name] = (file_name, file_obj)
+
                 result.append(item_data)
 
             data = {
                 'chat_id': chat_id,
-                'media': json.dumps(result)
+                'media': json.dumps(result, ensure_ascii=False)
             }
             if reply_to_message_id is not None:
                 data['reply_to_message_id'] = reply_to_message_id
