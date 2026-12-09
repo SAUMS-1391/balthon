@@ -9,3 +9,7 @@ class ActionsEnum(Enum):
     RECORD_VOICE = 'record_voice'
     UPLOAD_VOICE = 'upload_voice'
     CHOOSE_STICKER = 'choose_sticker'
+
+class MediaType(Enum):
+    photo = 'photo'
+    video = 'video'
