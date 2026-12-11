@@ -22,7 +22,7 @@ from .models import (Update, LabeledPrice, ChatFullInfo, File, InputMediaPhoto,
 from .keyboards import Keyboard, InLine
 from .limiter import Limiter
 
-from .enums import ActionsEnum, MediaType
+from .enums import ActionsEnum, Types
 from .errors import format_error, TimeoutError as BausonTimeoutError, MediaError
 
 
