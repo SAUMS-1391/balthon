@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bauson"
-version = '1.9.3'
+version = '1.10.0'
 description = "An asynchronous Python library for building bots for the Bale messenger."
 readme = "README.md"
 requires-python = ">=3.9"
