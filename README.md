@@ -1,4 +1,4 @@
-# **Bauson**
+# [**Bauson**](ble.ir/bauson)
 
 An asynchronous Python library for building bots on the Bale messenger.
 
