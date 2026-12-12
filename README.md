@@ -1,6 +1,6 @@
-# [**Bauson**](https://ble.ir/bauson)
+# **Bauson**
 
-An asynchronous Python library for building bots on the Bale messenger.
+[**Bauson**](https://ble.ir/bauson) — An asynchronous Python library for building bots on the Bale messenger.
 
 ---
 
