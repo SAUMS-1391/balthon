@@ -30,7 +30,7 @@ bot.run()
 
 ---
 
-## [📚 Documentions](https://bauson.readthedocs.io/)
+## 📚 [Documentions](https://bauson.readthedocs.io/)
 
 ---
 
